@@ -59,7 +59,19 @@ through the BitTorrent Mainline DHT and connect directly with QUIC hole punching
 
 ## Install
 
-Download the files from the **[latest release](../../releases/latest)**.
+**One command** — Linux (Fedora, Ubuntu, Mint, Debian, Arch…), no root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yavuzx-tr/rust-mesh/main/install.sh | bash
+```
+
+**One command** — Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/yavuzx-tr/rust-mesh/main/install.ps1 | iex
+```
+
+Or download the files yourself from the **[latest release](../../releases/latest)**.
 
 | System | File |
 |---|---|
@@ -142,7 +154,19 @@ sysroot automatically.
 
 ## Kurulum (Türkçe)
 
-Dosyaları **[son sürüm](../../releases/latest)** sayfasından indir.
+**Tek komutla kurulum** — Linux (Fedora, Ubuntu, Mint, Debian, Arch), root gerekmez. Terminale yapıştır:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yavuzx-tr/rust-mesh/main/install.sh | bash
+```
+
+Windows'ta PowerShell'e yapıştır:
+
+```powershell
+irm https://raw.githubusercontent.com/yavuzx-tr/rust-mesh/main/install.ps1 | iex
+```
+
+Elle kurmak istersen dosyaları **[son sürüm](../../releases/latest)** sayfasından indir.
 
 **Windows 10/11:** `rustmesh-setup-windows-x86_64.exe` dosyasını indirip çalıştır. SmartScreen
 "Windows bilgisayarınızı korudu" derse **Ek bilgi → Yine de çalıştır**'a tıkla (kurulum dosyası
