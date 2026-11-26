@@ -26,7 +26,13 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 say "Downloading the latest RustMesh release"
-curl -fL --progress-bar -o "$TMP/${NAME}.tar.gz" "${BASE}/${NAME}.tar.gz"
+if ! curl -fL --progress-bar -o "$TMP/${NAME}.tar.gz" "${BASE}/${NAME}.tar.gz"; then
+  echo >&2
+  echo "No release is published yet (or the download failed)." >&2
+  echo "Check https://github.com/${REPO}/releases and try again in a few minutes." >&2
+  echo "Henüz yayınlanmış bir sürüm yok (ya da indirme başarısız oldu). Birkaç dakika sonra tekrar dene." >&2
+  exit 1
+fi
 if curl -fsSL -o "$TMP/${NAME}.tar.gz.sha256" "${BASE}/${NAME}.tar.gz.sha256"; then
   say "Verifying checksum"
   (cd "$TMP" && sha256sum -c "${NAME}.tar.gz.sha256" >/dev/null) || { echo "Checksum mismatch — aborting." >&2; exit 1; }
