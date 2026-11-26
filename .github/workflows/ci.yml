@@ -40,8 +40,8 @@ jobs:
         run: |
           # Surface each diagnostic as a GitHub annotation so it is readable without opening the log.
           if ! cargo clippy --workspace --all-targets --locked --message-format=short -- -D warnings 2> clippy.txt; then
-            grep -E '(warning|error)' clippy.txt | grep -v '^warning: build failed' | sort -u | head -45 | while IFS= read -r l; do echo "::error::$l"; done
-            tail -30 clippy.txt | while IFS= read -r l; do echo "::error::$l"; done
+            # GitHub shows at most 10 annotations per step: keep only `file:line:col: error` lines.
+            grep -E '\.rs:[0-9]+:[0-9]+: (error|warning)' clippy.txt | sort -u | head -10 | while IFS= read -r l; do echo "::error::$l"; done
             cat clippy.txt
             exit 1
           fi
