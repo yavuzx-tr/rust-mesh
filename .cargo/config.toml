@@ -1,0 +1,6 @@
+[env]
+# libopus (bundled via audiopus_sys) declares an old cmake_minimum_required that
+# CMake >= 4 rejects without this policy floor.
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"
+# Force bundled CMake builds to install into lib/ (not lib64/) so audiopus_sys finds libopus.a.
+CMAKE_TOOLCHAIN_FILE = { value = ".cargo/cmake-toolchain.cmake", relative = true }

@@ -1,0 +1,25 @@
+[package]
+name = "rustmesh-setup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Single-EXE Windows installer for RustMesh (embeds the compressed rustmesh.exe)."
+publish = false
+build = "build.rs"
+
+[[bin]]
+name = "rustmesh-setup"
+path = "installer_main.rs"
+
+[dependencies]
+anyhow.workspace = true
+ruzstd = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+mslnk = "0.1"
+winreg = "0.56"
+
+[build-dependencies]
+zstd.workspace = true

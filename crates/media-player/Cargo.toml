@@ -1,0 +1,21 @@
+[package]
+name = "media-player"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "RustMesh pure-Rust inline media player (MP4/H.264 via OpenH264, audio via Symphonia)."
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+mp4.workspace = true
+openh264.workspace = true
+symphonia.workspace = true
+cpal.workspace = true
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true

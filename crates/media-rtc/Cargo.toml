@@ -1,0 +1,34 @@
+[package]
+name = "media-rtc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "RustMesh real-time media: Opus voice with RNNoise suppression, webcam (V4L2) and screen capture, simulcast."
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+postcard.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+cpal.workspace = true
+opus.workspace = true
+audiopus_sys.workspace = true
+nnnoiseless.workspace = true
+openh264.workspace = true
+x11rb.workspace = true
+libc.workspace = true
+bytes.workspace = true
+media-player.workspace = true
+image.workspace = true
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = "0.10"
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast"] }

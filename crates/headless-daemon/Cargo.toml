@@ -1,0 +1,25 @@
+[package]
+name = "headless-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "RustMesh headless blind seed node."
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap.workspace = true
+core-identity.workspace = true
+core-guild.workspace = true
+local-db.workspace = true
+net-p2p.workspace = true
+storage-vault.workspace = true
+
+[[bin]]
+name = "rustmesh-daemon"
+path = "src/main.rs"

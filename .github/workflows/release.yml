@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    # Ubuntu 24.04 → glibc 2.39: runs on Fedora 40+, Ubuntu 24.04+, Mint 22+, Debian 13, Arch.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libpipewire-0.3-dev libclang-dev clang pkg-config cmake
+      - name: Build & package
+        run: ./scripts/build-linux.sh
+      - name: Self-check
+        run: ./dist/rustmesh-linux-x86_64/rustmesh --self-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/rustmesh-linux-x86_64.tar.gz
+            dist/rustmesh-linux-x86_64.tar.gz.sha256
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: choco install -y strawberryperl
+      - name: Build & package
+        shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/rustmesh-windows-x86_64.zip
+            dist/rustmesh-setup-windows-x86_64.exe
+
+  publish:
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## Download / İndir
+
+            | System | File |
+            |---|---|
+            | **Windows 10/11** | `rustmesh-setup-windows-x86_64.exe` (installer) or `rustmesh-windows-x86_64.zip` (portable) |
+            | **Linux** (Fedora 40+, Ubuntu 24.04+, Mint 22+, Debian 13, Arch) | `rustmesh-linux-x86_64.tar.gz` |
+
+            See the [README](../../#install) for step-by-step instructions. / Adım adım kurulum için README'ye bak.
+          files: artifacts/*

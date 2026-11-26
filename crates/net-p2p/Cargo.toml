@@ -1,0 +1,37 @@
+[package]
+name = "net-p2p"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "RustMesh networking: iroh QUIC hole punching, smart port allocation, Mainline DHT BEP-44 dead-drops."
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+postcard.workspace = true
+getrandom.workspace = true
+blake3.workspace = true
+ed25519-dalek.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+iroh.workspace = true
+mainline.workspace = true
+core-identity.workspace = true
+core-guild.workspace = true
+storage-vault.workspace = true
+futures.workspace = true
+bytes.workspace = true
+hex.workspace = true
+x25519-dalek.workspace = true
+zeroize.workspace = true
+data-encoding.workspace = true
+local-db.workspace = true
+rustls.workspace = true
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true

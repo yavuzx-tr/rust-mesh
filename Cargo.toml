@@ -1,0 +1,133 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core-identity",
+    "crates/net-p2p",
+    "crates/core-guild",
+    "crates/local-db",
+    "crates/storage-vault",
+    "crates/media-rtc",
+    "crates/media-player",
+    "crates/app-ui",
+    "crates/headless-daemon",
+    "packaging/windows",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.91"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yavuzx-tr/rust-mesh"
+homepage = "https://github.com/yavuzx-tr/rust-mesh"
+authors = ["RustMesh Contributors"]
+description = "Zero-server, zero-port-forwarding peer-to-peer communication platform written in pure Rust."
+
+[package]
+name = "rustmesh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+core-identity = { path = "crates/core-identity" }
+net-p2p = { path = "crates/net-p2p" }
+core-guild = { path = "crates/core-guild" }
+local-db = { path = "crates/local-db" }
+storage-vault = { path = "crates/storage-vault" }
+
+[dev-dependencies]
+tokio = { workspace = true }
+tempfile = { workspace = true }
+anyhow = { workspace = true }
+mainline = { workspace = true }
+
+[workspace.dependencies]
+core-identity = { path = "crates/core-identity" }
+net-p2p = { path = "crates/net-p2p" }
+core-guild = { path = "crates/core-guild" }
+local-db = { path = "crates/local-db" }
+storage-vault = { path = "crates/storage-vault" }
+media-rtc = { path = "crates/media-rtc" }
+media-player = { path = "crates/media-player" }
+
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+postcard = { version = "1", features = ["use-std"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "net", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+getrandom = "0.3"
+zeroize = { version = "1", features = ["derive"] }
+blake3 = "1"
+bip39 = "2"
+ed25519-dalek = { version = "3", features = ["zeroize"] }
+x25519-dalek = { version = "3", features = ["static_secrets", "zeroize"] }
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+data-encoding = "2"
+bitflags = { version = "2", features = ["serde"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+blurhash = "0.2"
+zstd = "0.13"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "multipart", "stream", "http2", "charset"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging", "tls12"] }
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
+loro = "1"
+iroh = "1"
+mainline = "8"
+openmls = "0.9"
+openmls_rust_crypto = "0.6"
+openmls_basic_credential = "0.6"
+openmls_traits = "0.6"
+iced = { version = "0.14", features = ["tokio", "image-without-codecs", "canvas", "advanced", "svg", "fira-sans"] }
+iced_tiny_skia = "0.14"
+notify-rust = { version = "4", default-features = false, features = ["z-with-tokio"] }
+cpal = "0.18"
+opus = "0.3"
+audiopus_sys = { version = "0.2", features = ["static"] }
+nnnoiseless = "0.5"
+openh264 = "0.9"
+symphonia = { version = "0.5", default-features = false, features = ["aac", "isomp4", "mp3", "wav", "pcm", "vorbis", "flac", "ogg"] }
+mp4 = "0.14"
+x11rb = "0.13"
+sys-locale = "0.3"
+directories = "6"
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+tempfile = "3"
+futures = "0.3"
+hkdf = "0.12"
+base64 = "0.22"
+url = "2"
+bytemuck = "1"
+bytes = "1"
+time = { version = "0.3", features = ["formatting", "macros", "local-offset"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+debug = 0

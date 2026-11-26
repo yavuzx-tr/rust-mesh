@@ -1,0 +1,14 @@
+/target
+/dist
+/preview
+**/*.rs.bk
+*.db
+*.db-wal
+*.db-shm
+*.vault
+.DS_Store
+.idea/
+.vscode/
+*.key
+*.pem
+.env

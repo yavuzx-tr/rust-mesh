@@ -1,0 +1,25 @@
+[package]
+name = "local-db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "RustMesh encrypted local persistence: Loro CRDT documents stored in SQLCipher."
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+loro.workspace = true
+tracing.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+blake3.workspace = true
+core-identity.workspace = true
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true
