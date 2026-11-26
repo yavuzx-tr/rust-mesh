@@ -36,8 +36,8 @@ jobs:
         run: |
           # Surface each diagnostic as a GitHub annotation so it is readable without opening the log.
           if ! cargo clippy --workspace --all-targets --locked --message-format=short -- -D warnings 2> clippy.txt; then
-            grep -E '^[^ ]+:[0-9]+:[0-9]+: (warning|error)' clippy.txt | sort -u | head -50 \
-              | sed -E 's#^([^:]+):([0-9]+):([0-9]+): (warning|error)(\[[^]]*\])?: (.*)#::error file=\1,line=\2,col=\3::\6#'
+            grep -E '(warning|error)' clippy.txt | grep -v '^warning: build failed' | sort -u | head -45 | while IFS= read -r l; do echo "::error::$l"; done
+            tail -8 clippy.txt | while IFS= read -r l; do echo "::error::$l"; done
             cat clippy.txt
             exit 1
           fi
